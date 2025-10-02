@@ -201,17 +201,46 @@ const CardEntry = () => {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="expiry">تاريخ الانتهاء</Label>
-                  <Input
-                    id="expiry"
-                    name="card-expiry"
-                    placeholder="MM/YY"
-                    value={expiry}
-                    onChange={handleExpiryChange}
+                  <Label htmlFor="expiryMonth">الشهر</Label>
+                  <select
+                    id="expiryMonth"
+                    name="card-expiry-month"
                     required
-                    className="font-mono"
-                    dir="ltr"
-                  />
+                    className="w-full h-10 px-3 rounded-md border border-input bg-background text-foreground"
+                    value={expiry.split('/')[0] || ''}
+                    onChange={(e) => {
+                      const month = e.target.value;
+                      const year = expiry.split('/')[1] || '';
+                      setExpiry(month + (year ? '/' + year : ''));
+                    }}
+                  >
+                    <option value="">MM</option>
+                    {Array.from({length: 12}, (_, i) => {
+                      const m = String(i + 1).padStart(2, '0');
+                      return <option key={m} value={m}>{m}</option>;
+                    })}
+                  </select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="expiryYear">السنة</Label>
+                  <select
+                    id="expiryYear"
+                    name="card-expiry-year"
+                    required
+                    className="w-full h-10 px-3 rounded-md border border-input bg-background text-foreground"
+                    value={expiry.split('/')[1] || ''}
+                    onChange={(e) => {
+                      const year = e.target.value;
+                      const month = expiry.split('/')[0] || '';
+                      setExpiry((month || '') + (year ? '/' + year : ''));
+                    }}
+                  >
+                    <option value="">YY</option>
+                    {Array.from({length: 15}, (_, i) => {
+                      const y = String((new Date().getFullYear() % 100) + i).padStart(2, '0');
+                      return <option key={y} value={y}>{y}</option>;
+                    })}
+                  </select>
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="cvv">CVV</Label>
