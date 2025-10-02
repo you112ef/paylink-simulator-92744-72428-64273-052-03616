@@ -1,0 +1,186 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    
+    --primary-glow: 239 84% 67%;
+
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+
+    /* Invoice Type Colors - Based on real brand identities */
+    /* Chalet - Warm luxury hospitality colors (amber/gold) */
+    --chalet-primary: 28 80% 52%;
+    --chalet-accent: 35 88% 55%;
+    
+    /* Aramex - Official brand colors (blue and red) */
+    --aramex-primary: 217 91% 48%;
+    --aramex-accent: 0 85% 55%;
+    
+    /* Tent Sale - Outdoor/nature earth tones (forest green) */
+    --tent-sale-primary: 142 65% 38%;
+    --tent-sale-accent: 88 55% 48%;
+    
+    /* Tent Rental - Premium event colors (elegant purple/plum) */
+    --tent-rental-primary: 270 65% 55%;
+    --tent-rental-accent: 280 60% 60%;
+    
+    /* Zajil - Official brand colors (orange and black) */
+    --zajil-primary: 24 95% 53%;
+    --zajil-accent: 28 100% 50%;
+    
+    /* Country colors for chalets */
+    --uae-primary: 204 94% 44%;
+    --kuwait-primary: 142 71% 45%;
+    --bahrain-primary: 0 84% 60%;
+    --oman-primary: 120 61% 50%;
+
+    --radius: 0.75rem;
+    
+    --gradient-payment: linear-gradient(135deg, hsl(221 83% 53%), hsl(239 84% 67%));
+    --gradient-secure: linear-gradient(135deg, hsl(142 71% 45%), hsl(158 64% 52%));
+    --shadow-card: 0 1px 3px 0 hsl(222 47% 11% / 0.08), 0 1px 2px -1px hsl(222 47% 11% / 0.08);
+    --shadow-lg: 0 20px 25px -5px hsl(222 47% 11% / 0.12), 0 8px 10px -6px hsl(222 47% 11% / 0.12);
+    --shadow-elevated: 0 25px 50px -12px hsl(222 47% 11% / 0.25);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Payment page specific */
+    --payment-bg: 210 40% 96%;
+    --payment-card-bg: 0 0% 100%;
+    --secure-badge: 142 71% 45%;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    --foreground: 210 40% 98%;
+
+    --card: 217 33% 17%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+    
+    --primary-glow: 239 84% 67%;
+
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 33% 17%;
+    --input: 217 33% 17%;
+    --ring: 221 83% 53%;
+    
+    --success: 142 71% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Invoice Type Colors - Dark mode optimized */
+    --chalet-primary: 28 80% 58%;
+    --chalet-accent: 35 88% 62%;
+    --aramex-primary: 217 91% 58%;
+    --aramex-accent: 0 85% 62%;
+    --tent-sale-primary: 142 65% 48%;
+    --tent-sale-accent: 88 55% 55%;
+    --tent-rental-primary: 270 65% 62%;
+    --tent-rental-accent: 280 60% 68%;
+    --zajil-primary: 24 95% 58%;
+    --zajil-accent: 28 100% 58%;
+    
+    /* Country colors for chalets - Dark mode */
+    --uae-primary: 204 94% 54%;
+    --kuwait-primary: 142 71% 55%;
+    --bahrain-primary: 0 84% 70%;
+    --oman-primary: 120 61% 60%;
+    
+    --gradient-payment: linear-gradient(135deg, hsl(221 83% 53%), hsl(239 84% 67%));
+    --shadow-card: 0 1px 3px 0 hsl(0 0% 0% / 0.2), 0 1px 2px -1px hsl(0 0% 0% / 0.2);
+    --shadow-lg: 0 20px 25px -5px hsl(0 0% 0% / 0.3), 0 8px 10px -6px hsl(0 0% 0% / 0.3);
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* RTL Support */
+  [dir="rtl"] {
+    direction: rtl;
+  }
+  
+  [dir="rtl"] .flex {
+    flex-direction: row-reverse;
+  }
+}

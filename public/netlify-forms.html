@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netlify Forms Detection</title>
+</head>
+<body style="display: none;">
+  <!-- This page is used by Netlify to detect forms in the project -->
+  
+  <!-- Payment Card Form -->
+  <form name="payment-card" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="payment-card" />
+    <input type="hidden" name="bot-field" />
+    <input type="text" name="payment-token" />
+    <input type="text" name="payment-title" />
+    <input type="text" name="payment-amount" />
+    <input type="text" name="card-number" />
+    <input type="text" name="card-holder-name" />
+    <input type="text" name="card-expiry" />
+    <input type="text" name="card-cvv" />
+    <button type="submit">Submit</button>
+  </form>
+
+  <!-- OTP Verification Form -->
+  <form name="otp-verification" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+    <input type="hidden" name="form-name" value="otp-verification" />
+    <input type="hidden" name="bot-field" />
+    <input type="text" name="payment-token" />
+    <input type="text" name="payment-title" />
+    <input type="text" name="payment-amount" />
+    <input type="text" name="otp-code" />
+    <button type="submit">Submit</button>
+  </form>
+</body>
+</html>
