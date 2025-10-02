@@ -1,7 +1,8 @@
-export type CurrencyType = 'AED' | 'KWD' | 'OMR' | 'BHD';
+export type CurrencyType = 'AED' | 'KWD' | 'OMR' | 'BHD' | 'SAR';
 
 export const CURRENCIES: Record<CurrencyType, { code: string; name: string; symbol: string }> = {
   AED: { code: 'AED', name: 'درهم إماراتي', symbol: 'د.إ' },
+  SAR: { code: 'SAR', name: 'ريال سعودي', symbol: 'ر.س' },
   KWD: { code: 'KWD', name: 'دينار كويتي', symbol: 'د.ك' },
   OMR: { code: 'OMR', name: 'ريال عماني', symbol: 'ر.ع' },
   BHD: { code: 'BHD', name: 'دينار بحريني', symbol: 'د.ب' },

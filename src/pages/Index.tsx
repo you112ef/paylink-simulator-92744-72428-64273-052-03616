@@ -130,11 +130,13 @@ const Index = () => {
       <div className="max-w-7xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center p-3 bg-gradient-to-r from-primary to-accent rounded-2xl mb-4 shadow-[var(--shadow-lg)]">
+          <div className="inline-flex items-center justify-center p-3 bg-gradient-to-r from-primary via-primary-glow to-accent rounded-2xl mb-4 shadow-[var(--shadow-lg)] animate-pulse-glow">
             <Link2 className="h-8 w-8 text-primary-foreground" />
           </div>
-          <h1 className="text-4xl font-bold text-foreground mb-2">نظام الفواتير الإلكتروني</h1>
-          <p className="text-lg text-muted-foreground">أنشئ وأدر فواتير الدفع بسهولة وأمان</p>
+          <h1 className="text-4xl font-bold text-foreground mb-2 bg-gradient-to-r from-primary via-primary-glow to-accent bg-clip-text text-transparent">
+            نظام الفواتير الإلكتروني
+          </h1>
+          <p className="text-lg text-muted-foreground">أنشئ وأدر فواتير الدفع بسهولة وأمان - دعم تمارا، أرامكس، زاجل وحجز الشاليهات</p>
         </div>
 
         <div className="grid lg:grid-cols-2 gap-8">
@@ -150,9 +152,10 @@ const Index = () => {
             <CardContent>
               <form onSubmit={handleSubmit} className="space-y-4">
                 <Tabs value={invoiceType} onValueChange={(value) => setInvoiceType(value as InvoiceType)}>
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="chalet">حجز شاليه</TabsTrigger>
-                    <TabsTrigger value="aramex">خدمات أخرى</TabsTrigger>
+                  <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="chalet">شاليه</TabsTrigger>
+                    <TabsTrigger value="aramex">شحن</TabsTrigger>
+                    <TabsTrigger value="tamara">تمارا</TabsTrigger>
                   </TabsList>
                   
                   <TabsContent value="chalet" className="space-y-4 mt-4">
@@ -254,7 +257,7 @@ const Index = () => {
                         </SelectTrigger>
                         <SelectContent>
                           {Object.entries(INVOICE_TYPES)
-                            .filter(([type]) => type !== 'chalet')
+                            .filter(([type]) => !['chalet', 'tamara'].includes(type))
                             .map(([type, info]) => (
                               <SelectItem key={type} value={type}>
                                 {info.label}
@@ -268,7 +271,7 @@ const Index = () => {
                       <Label htmlFor="title">عنوان الفاتورة</Label>
                       <Input
                         id="title"
-                        placeholder="مثال: شحن طرد"
+                        placeholder="مثال: شحن طرد من الرياض إلى جدة"
                         value={title}
                         onChange={(e) => setTitle(e.target.value)}
                         required
@@ -310,6 +313,80 @@ const Index = () => {
                       <Textarea
                         id="description"
                         placeholder="أضف تفاصيل الفاتورة..."
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
+                        rows={4}
+                        required
+                      />
+                    </div>
+                  </TabsContent>
+
+                  <TabsContent value="tamara" className="space-y-4 mt-4">
+                    <div className="bg-gradient-to-r from-emerald-50 to-green-50 dark:from-emerald-950/20 dark:to-green-950/20 p-4 rounded-lg border border-emerald-200 dark:border-emerald-800 mb-4">
+                      <p className="text-sm text-emerald-800 dark:text-emerald-200 font-medium">
+                        🎉 اشتر الآن وادفع لاحقاً مع تمارا - قسّمها على 4 دفعات بدون فوائد
+                      </p>
+                    </div>
+
+                    <div className="space-y-2">
+                      <Label htmlFor="title-tamara">اسم المنتج أو الخدمة</Label>
+                      <Input
+                        id="title-tamara"
+                        placeholder="مثال: iPhone 15 Pro Max"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        required
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="amount-tamara">المبلغ الإجمالي</Label>
+                        <Input
+                          id="amount-tamara"
+                          type="number"
+                          step="0.01"
+                          placeholder="0.00"
+                          value={amount}
+                          onChange={(e) => setAmount(e.target.value)}
+                          required
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="currency-tamara">العملة</Label>
+                        <Select value={currency} onValueChange={(value) => setCurrency(value as CurrencyType)}>
+                          <SelectTrigger id="currency-tamara">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Object.entries(CURRENCIES).map(([code, info]) => (
+                              <SelectItem key={code} value={code}>
+                                {info.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+                    </div>
+
+                    {amount && parseFloat(amount) > 0 && (
+                      <div className="bg-muted p-4 rounded-lg space-y-2">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm">المبلغ الإجمالي:</span>
+                          <span className="font-bold text-lg">{parseFloat(amount).toFixed(3)} {CURRENCIES[currency].symbol}</span>
+                        </div>
+                        <div className="flex justify-between items-center text-emerald-600 dark:text-emerald-400">
+                          <span className="text-sm">كل قسط (4 أقساط):</span>
+                          <span className="font-bold">{(parseFloat(amount) / 4).toFixed(3)} {CURRENCIES[currency].symbol}</span>
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="space-y-2">
+                      <Label htmlFor="description-tamara">تفاصيل المنتج</Label>
+                      <Textarea
+                        id="description-tamara"
+                        placeholder="أضف وصف المنتج أو الخدمة..."
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         rows={4}

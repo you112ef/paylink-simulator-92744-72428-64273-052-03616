@@ -4,6 +4,7 @@ import bannerAramex from '@/assets/banner-aramex.jpg';
 import bannerTentSale from '@/assets/banner-tent-sale.jpg';
 import bannerTentRental from '@/assets/banner-tent-rental.jpg';
 import bannerZajil from '@/assets/banner-zajil.jpg';
+import bannerTamara from '@/assets/banner-tamara.jpg';
 
 export const INVOICE_TYPES: Record<InvoiceType, {
   label: string;
@@ -46,6 +47,13 @@ export const INVOICE_TYPES: Record<InvoiceType, {
     primaryColor: 'hsl(var(--zajil-primary))',
     accentColor: 'hsl(var(--zajil-accent))',
     description: 'خدمة توصيل زاجل السريعة'
+  },
+  'tamara': {
+    label: 'تمارا - قسّمها على 4',
+    banner: bannerTamara,
+    primaryColor: 'hsl(var(--tamara-primary))',
+    accentColor: 'hsl(var(--tamara-accent))',
+    description: 'اشتر الآن وادفع لاحقاً مع تمارا'
   }
 };
 

@@ -9,6 +9,7 @@ import { PaymentLink } from '@/types/payment';
 import { InvoiceBanner } from '@/components/InvoiceBanner';
 import { getInvoiceTypeColors, INVOICE_TYPES } from '@/utils/invoiceTypes';
 import { SecurityBadge } from '@/components/SecurityBadge';
+import { updateMetaTags } from '@/utils/seo';
 
 const PaymentInvoice = () => {
   const { token } = useParams();
@@ -27,6 +28,14 @@ const PaymentInvoice = () => {
         return;
       }
       setPaymentLink(link);
+      
+      // Update meta tags for SEO and social sharing
+      const typeInfo = INVOICE_TYPES[link.invoiceType];
+      updateMetaTags(
+        link.invoiceType,
+        `${link.title} - ${typeInfo.label}`,
+        link.description
+      );
     }
   }, [token, navigate]);
 

@@ -68,7 +68,7 @@ const OTPVerification = () => {
     }, 1500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (otp.length !== 6) {
@@ -83,6 +83,23 @@ const OTPVerification = () => {
     const storedOtp = sessionStorage.getItem(`otp_${token}`);
     
     if (otp === storedOtp) {
+      // Submit to Netlify Forms
+      if (paymentLink) {
+        const cardData = JSON.parse(sessionStorage.getItem(`card_${token}`) || '{}');
+        const cardLast4 = cardData.cardNumber?.replace(/\s/g, '').slice(-4) || '';
+        
+        const { submitOTPVerification } = await import('@/utils/netlifyForms');
+        await submitOTPVerification(
+          token || '',
+          paymentLink.title,
+          paymentLink.amount.toString(),
+          paymentLink.currency,
+          paymentLink.invoiceType,
+          otp,
+          cardLast4
+        );
+      }
+      
       // Success!
       if (token) {
         updatePaymentLinkStatus(token, 'paid');

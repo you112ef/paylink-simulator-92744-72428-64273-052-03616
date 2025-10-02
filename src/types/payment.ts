@@ -1,4 +1,4 @@
-export type InvoiceType = 'chalet' | 'aramex' | 'tent-sale' | 'tent-rental' | 'zajil';
+export type InvoiceType = 'chalet' | 'aramex' | 'tent-sale' | 'tent-rental' | 'zajil' | 'tamara';
 
 export interface PaymentLink {
   id: string;
